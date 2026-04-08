@@ -1,0 +1,64 @@
+# macOS / editor noise
+.DS_Store
+*.swp
+*.tmp
+.idea/
+**/.idea/
+*.iml
+**/*.iml
+
+# Local agent / planning artifacts
+.planning/
+.claude/
+AGENTS.md
+CLAUDE.md
+voxloop-app-spec.md
+
+# Keep only the root README in version control
+**/*.md
+!/README.md
+
+# Flutter / Dart
+.dart_tool/
+.dart_tool 3
+**/.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub/
+.pub-cache/
+build/
+/build/
+coverage/
+
+# Local logs
+*.log
+flutter_*.log
+
+# Platform-generated files
+**/Flutter/ephemeral/
+**/.symlinks/
+ios/Pods/
+macos/Pods/
+
+# Accidentally nested Flutter project inside ios/
+ios/ios/
+ios/lib/
+ios/test/
+ios/pubspec.yaml
+ios/pubspec.lock
+ios/analysis_options.yaml
+ios/ios.iml
+
+# Android / iOS build outputs
+android/app/debug
+android/app/profile
+android/app/release
+**/ios/Flutter/.last_build_id
+
+# Misc
+*.class
+*.pyc
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/

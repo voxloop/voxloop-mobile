@@ -1,0 +1,31 @@
+#!/bin/bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CACHE_ROOT="${HOME}/Library/Caches/voxloop_mobile"
+
+ensure_cache_link() {
+  local name="$1"
+  local target="$2"
+  local source="${ROOT_DIR}/${name}"
+
+  mkdir -p "${target}"
+
+  if [[ -L "${source}" ]]; then
+    local current_target
+    current_target="$(readlink "${source}")"
+    if [[ "${current_target}" == "${target}" ]]; then
+      return 0
+    fi
+    rm -f "${source}"
+  elif [[ -e "${source}" ]]; then
+    rm -rf "${source}"
+  fi
+
+  ln -s "${target}" "${source}"
+}
+
+ensure_cache_link "build" "${CACHE_ROOT}/flutter_build"
+ensure_cache_link ".dart_tool" "${CACHE_ROOT}/dart_tool"
+
+exec flutter "$@"
